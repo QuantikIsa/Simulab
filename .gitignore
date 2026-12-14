@@ -1,0 +1,26 @@
+# Compiled C binaries & objects
+*.o
+*.out
+*.exe
+simulations/**/build/
+simulations/**/bin/
+
+# Generated simulation data (reproducible via make run)
+*.dat
+*.csv
+simulations/**/data/
+
+# Node & Astro
+node_modules/
+web/dist/
+web/.astro/
+web/.vercel/
+.env
+.env.*
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
