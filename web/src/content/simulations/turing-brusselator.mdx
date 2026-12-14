@@ -1,0 +1,103 @@
+---
+title: "Turing Instabilities"
+fileName: "brusselator.c"
+processName: "brusselator.wasm"
+description: "2D reaction-diffusion pattern formation modeled via the Brusselator oscillator, solved with explicit Euler integration in C and validated through linear stability analysis."
+techStack: ["C11", "WebAssembly", "MATLAB", "Python"]
+status: "COMPLETED"
+accentClass: "bg-rosy-brown"
+repoPath: "simulations/turing-instabilities"
+order: 1
+---
+
+import TuringWorkbench from '../../components/TuringWorkbench.astro';
+import BasePanel from '../../components/BasePanel.astro';
+import ModelBox from '../../components/ModelBox.astro';
+import FeatureItem from '../../components/FeatureItem.astro';
+
+<TuringWorkbench />
+
+<BasePanel title="Physical Model & Results Report" badge="2D REACTION-DIFFUSION · L = 100 · dt = 0.01 s" as="article">
+<div class="sim-prose">
+
+This module studies the spontaneous emergence of spatial patterns from an initially homogeneous steady state—a phenomenon known as **Turing instability**. Using the **Brusselator reaction-diffusion model**, both numerical integration and linear stability analysis demonstrate how competitive dynamics between a slow-diffusing activator and a fast-diffusing inhibitor break spatial symmetry and drive morphogenesis.
+
+<ModelBox
+  title="THE BRUSSELATOR OSCILLATOR"
+  subtitle="Coupled reaction-diffusion equations for activator u(x, y, t) and inhibitor v(x, y, t):"
+  footerText="* Turing condition (LALI): the inhibitor must diffuse significantly faster than the activator (Dv >> Du)."
+>
+
+$$
+\frac{\partial u}{\partial t} = D_u \nabla^2 u + a - u + u^2 v
+$$
+
+$$
+\frac{\partial v}{\partial t} = D_v \nabla^2 v + b - u^2 v
+$$
+
+</ModelBox>
+
+In the absence of spatial transport, the system admits a unique homogeneous equilibrium:
+
+$$
+u_0 = a + b, \qquad v_0 = \frac{b}{(a + b)^2}
+$$
+
+### 1. Morphogenesis: The LALI Mechanism
+
+Self-organization into stationary spot patterns is governed by **Local Activation and Lateral Inhibition (LALI)**:
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+  <FeatureItem title="Local Activation" borderColorClass="border-rosy-brown">
+    The activator $u$ autocatalytically promotes its own synthesis at short spatial scales, amplifying local concentration peaks.
+  </FeatureItem>
+  <FeatureItem title="Lateral Inhibition" borderColorClass="border-midnight-green">
+    Because the inhibitor $v$ diffuses much faster ($D_v \gg D_u$), it spreads into surrounding regions and suppresses activator growth at larger scales.
+  </FeatureItem>
+</div>
+
+### 2. Numerical Discretization (C11 / WebAssembly)
+
+The PDE system is integrated in `simulations/turing-instabilities/src/brusselator.c` on a $100 \times 100$ uniform 2D lattice using the **explicit Euler method** ($\Delta t = 0.01\ \text{s}$, $T = 200\ \text{s}$):
+
+* **Discrete Laplacian & Fick's Law:** At every lattice node, spatial diffusion is computed via the 5-point discrete Laplacian comparing the cell concentration with its four direct neighbors. By Fick's law, a positive Laplacian corresponds to a net inward flux of matter, while a negative value drives net outward transport.
+* **Periodic Boundary Conditions:** Opposite boundaries of the 2D grid are topologically connected (toroidal domain), preventing artificial edge artifacts.
+* **Gaussian Initial Perturbation:** To excite unstable modes within the linear regime, the homogeneous equilibrium $(u_0, v_0)$ is perturbed with Gaussian white noise $\mathcal{N}(0, \sigma^2)$ ($\sigma = 10^{-3}$) generated via the **Box-Muller transform** with a reproducible seed.
+* **Static Memory Layout:** Grid buffers are allocated as file-scoped `static` 2D arrays to avoid stack overflow and expose contiguous memory directly to WebAssembly.
+
+### 3. Linear Stability Analysis & Dispersion Relation
+
+A reaction-diffusion system develops a Turing instability when two analytical conditions are simultaneously satisfied for the eigenvalues $\lambda$ of the linearized operator:
+
+1. **Asymptotic stability without diffusion:** Evaluating the Jacobian matrix $J$ at $(u_0, v_0)$ for the reference parameters ($a = 0.1$, $b = 0.9$) yields complex conjugate eigenvalues $\lambda_{1,2} = -0.1000 \pm 0.9950i$. Since $\operatorname{Re}(\lambda) < 0$, the equilibrium is a **stable focus** and purely kinetic perturbations decay oscillatorily.
+2. **Diffusion-driven instability:** Introducing spatial modes of wavenumber $k$ gives the total stability matrix $M(k) = J - k^2 \operatorname{diag}(D_u, D_v)$. For $D_u = 1.0$ and $D_v = 10.0$, differential diffusion destabilizes a finite band of wavenumbers where $\operatorname{Re}(\lambda(k)) > 0$, peaking at $k_{\max} = 0.5651\ \text{rad/pixel}$ with maximum growth rate $\lambda_{\max} = 0.0572\ \text{s}^{-1}$.
+
+### 4. Quantitative Validation (Theory vs. Simulation)
+
+During the initial linear regime, the spatial RMS perturbation amplitude grows exponentially as $A(t) \sim e^{\lambda t}$. Linear regression of $\ln A(t)$ over $t \in [10, 135]\ \text{s}$ extracts an empirical growth rate of $\lambda_{\text{emp}} \approx 0.0520\ \text{s}^{-1}$, closely matching the analytical prediction $\lambda_{\max} = 0.0572\ \text{s}^{-1}$ (with minor deviations due to discrete lattice effects and nonlinear saturation).
+
+| Quantity | Value | Physical Interpretation |
+| :--- | :--- | :--- |
+| Homogeneous eigenvalues $\lambda_{1,2}$ | $-0.1000 \pm 0.9950i$ | Stable focus without diffusion ($\operatorname{Re}(\lambda) < 0$) |
+| Dominant wavenumber $k_{\max}$ | $0.5651\ \text{rad/pixel}$ | Determines characteristic spot size and spacing |
+| Theoretical max growth rate $\lambda_{\max}$ | $0.0572\ \text{s}^{-1}$ | Peak of the analytical dispersion curve $\lambda(k)$ |
+| Empirical growth rate $\lambda_{\text{emp}}$ | $\approx 0.0520\ \text{s}^{-1}$ | Semilog exponential fit of simulated RMS amplitude $A(t)$ |
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+  <figure class="flex flex-col items-center">
+    <img src="/figures/turing/pattern_final.png" alt="Final activator concentration field u(x,y) at t = 200 s" class="border-2 border-dark-green shadow-brutal-sm w-full bg-white" loading="lazy" />
+    <figcaption class="text-xs font-bold mt-3 text-center">Fig 1. Final activator pattern u(x, y) at t = 200 s (Frame 10).</figcaption>
+  </figure>
+  <figure class="flex flex-col items-center">
+    <img src="/figures/turing/growth_rate.png" alt="Semilogarithmic plot of perturbation amplitude A(t) and exponential fit" class="border-2 border-dark-green shadow-brutal-sm w-full bg-white" loading="lazy" />
+    <figcaption class="text-xs font-bold mt-3 text-center">Fig 2. Exponential growth of perturbation amplitude A(t).</figcaption>
+  </figure>
+  <figure class="flex flex-col items-center">
+    <img src="/figures/turing/dispersion_relation.png" alt="Dispersion relation lambda(k) showing unstable band and k_max" class="border-2 border-dark-green shadow-brutal-sm w-full bg-white" loading="lazy" />
+    <figcaption class="text-xs font-bold mt-3 text-center">Fig 3. Dispersion relation λ(k) and dominant mode k_max.</figcaption>
+  </figure>
+</div>
+
+</div>
+</BasePanel>

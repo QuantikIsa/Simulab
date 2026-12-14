@@ -1,0 +1,34 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SimulationHeader from '../../components/SimulationHeader.astro';
+
+export async function getStaticPaths() {
+    const entries = await getCollection('simulations');
+    return entries.map((entry) => ({
+        params: { slug: entry.id },
+        props: { entry },
+    }));
+}
+
+interface Props {
+    entry: CollectionEntry<'simulations'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+    title={`${entry.data.title} | SimuLab`}
+    description={entry.data.description}
+>
+    <main class="max-w-6xl mx-auto w-full p-6 md:p-8 mt-6 mb-20 flex flex-col gap-10">
+        <SimulationHeader
+            title={`/${entry.id}`}
+            repoPath={entry.data.repoPath}
+        />
+
+        <Content />
+    </main>
+</BaseLayout>
