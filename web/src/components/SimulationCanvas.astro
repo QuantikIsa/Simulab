@@ -1,0 +1,32 @@
+---
+interface Props {
+    processName?: string;
+    loadingText?: string;
+}
+
+const {
+    processName = 'simulation.exe',
+    loadingText = '> INITIALIZING...',
+} = Astro.props;
+---
+
+<div class="w-full bg-midnight-green border-2 border-dark-green shadow-brutal rounded-md overflow-hidden font-mono text-beige flex flex-col">
+    <div class="bg-dark-green px-4 py-2 flex items-center justify-between border-b-2 border-dark-green">
+        <div class="flex gap-2">
+            <div class="w-3 h-3 rounded-full bg-rosy-brown border border-black/20"></div>
+            <div class="w-3 h-3 rounded-full bg-beige border border-black/20"></div>
+            <div class="w-3 h-3 rounded-full bg-moss-green border border-black/20"></div>
+        </div>
+        <div class="font-bold tracking-tight text-beige text-xs sm:text-sm">
+            isa@simulab: ~/{processName}
+        </div>
+        <div class="w-10"></div>
+    </div>
+
+    <div class="aspect-square w-full flex items-center justify-center p-4 sm:p-8 bg-midnight-green relative overflow-hidden">
+        <p class="text-moss-green animate-pulse font-bold absolute z-0">{loadingText}</p>
+        <div class="z-10 w-full h-full flex items-center justify-center">
+            <slot />
+        </div>
+    </div>
+</div>

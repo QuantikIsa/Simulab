@@ -1,0 +1,27 @@
+---
+interface Props {
+    title: string;
+    backLink?: string;
+    repoPath?: string;
+}
+
+const { title, backLink = '/', repoPath } = Astro.props;
+---
+
+<div class="border-b-2 border-dark-green pb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+    <div>
+        <a
+            href={backLink}
+            class="text-base md:text-lg font-bold px-1 mb-2 inline-block border-2 border-transparent hover:border-dark-green transition-colors"
+        >
+            &lt; cd ..
+        </a>
+        <h1 class="text-3xl md:text-4xl font-bold uppercase">{title}</h1>
+    </div>
+
+    {repoPath && (
+        <span class="text-xs font-bold bg-midnight-green text-beige px-3 py-1.5 border-2 border-dark-green self-start sm:self-end">
+            src: /{repoPath}
+        </span>
+    )}
+</div>

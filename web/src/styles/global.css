@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+    --color-dark-green: #0A3323;
+    --color-moss-green: #839958;
+    --color-beige: #F7F4D5;
+    --color-rosy-brown: #D3968C;
+    --color-midnight-green: #105666;
+    --color-dark-rosy: #A16F67;
+
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-beige);
+        color: var(--color-dark-green);
+        background-image:
+            linear-gradient(to right, #2c2c2c12 1px, transparent 1px),
+            linear-gradient(to bottom, #2c2c2c12 1px, transparent 1px);
+        background-size: 24px 24px;
+        font-family: var(--font-mono);
+    }
+
+    ::selection {
+        background-color: var(--color-rosy-brown);
+        color: var(--color-dark-green);
+    }
+}
+
+@layer utilities {
+    .shadow-brutal {
+        box-shadow: 6px 6px 0px 0px var(--color-dark-green);
+    }
+    .shadow-brutal-sm {
+        box-shadow: 4px 4px 0px 0px var(--color-dark-green);
+    }
+    .shadow-brutal-moss {
+        box-shadow: 4px 4px 0px 0px var(--color-moss-green);
+    }
+}
+
+/* Technical report typography & KaTeX blocks */
+.sim-prose h3,
+.sim-prose h4 {
+    font-weight: 700;
+    color: var(--color-midnight-green);
+    border-bottom: 2px solid var(--color-dark-green);
+    padding-bottom: 0.25rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    display: inline-block;
+}
+
+.sim-prose h3 {
+    font-size: 1.25rem;
+}
+
+.sim-prose h4 {
+    font-size: 1.125rem;
+}
+
+.sim-prose p {
+    font-size: 0.875rem;
+    line-height: 1.75;
+    margin-bottom: 0.75rem;
+}
+
+.sim-prose ul,
+.sim-prose ol {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    padding-left: 1.25rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sim-prose ul {
+    list-style-type: disc;
+}
+
+.sim-prose ol {
+    list-style-type: decimal;
+}
+
+.sim-prose .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    background-color: #ffffff80;
+    border: 1px solid var(--color-dark-green);
+}
+
+.sim-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    font-size: 0.8125rem;
+}
+
+.sim-prose th,
+.sim-prose td {
+    border: 2px solid var(--color-dark-green);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+}
+
+.sim-prose th {
+    background-color: var(--color-midnight-green);
+    color: var(--color-beige);
+    text-transform: uppercase;
+}

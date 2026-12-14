@@ -1,0 +1,26 @@
+---
+interface Props {
+    title: string;
+    subtitle?: string;
+    footerText?: string;
+}
+
+const { title, subtitle, footerText } = Astro.props;
+---
+
+<div class="bg-rosy-brown border-2 border-dark-green shadow-brutal text-dark-green font-mono flex flex-col my-4">
+    <div class="px-5 py-3 border-b-2 border-dark-green font-bold uppercase tracking-wide text-sm md:text-base">
+        {title}
+    </div>
+
+    <div class="p-5 flex flex-col gap-4">
+        {subtitle && <p class="text-sm font-bold opacity-90 m-0">{subtitle}</p>}
+        <slot />
+    </div>
+
+    {footerText && (
+        <div class="px-5 py-3 border-t-2 border-dark-green text-xs font-bold opacity-90">
+            {footerText}
+        </div>
+    )}
+</div>

@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FolderIcon from '../icons/Folder.astro';
+
+interface Props {
+    simulation: CollectionEntry<'simulations'>;
+}
+
+const { simulation } = Astro.props;
+const { data } = simulation;
+---
+
+<a
+    href={`/simulations/${simulation.id}`}
+    class="w-full max-w-sm bg-beige border-2 border-dark-green shadow-brutal hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all duration-200 rounded-md overflow-hidden font-mono text-dark-green flex flex-col"
+>
+    <div class={`${data.accentClass} border-b-2 border-dark-green px-4 py-2 flex items-center justify-between`}>
+        <div class="flex items-center gap-2 font-bold tracking-tight text-sm">
+            <FolderIcon class="w-5 h-5" />
+            &gt;_ {data.fileName}
+        </div>
+    </div>
+
+    <div class="p-6 flex flex-col flex-grow justify-between gap-6">
+        <div class="text-left">
+            <h3 class="text-xl font-bold mb-3 uppercase">{data.title}</h3>
+            <p class="text-sm leading-relaxed opacity-90">
+                {data.description}
+            </p>
+        </div>
+
+        <div class="bg-midnight-green text-beige p-4 border-2 border-dark-green text-xs font-bold space-y-1 w-full">
+            <p><span class="text-rosy-brown">Tech:</span> {data.techStack.join(' / ')}</p>
+            <p class="text-moss-green mt-2">STATUS: {data.status}</p>
+        </div>
+    </div>
+</a>

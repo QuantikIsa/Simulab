@@ -1,0 +1,15 @@
+---
+interface Props {
+    title: string;
+    borderColorClass: string;
+}
+
+const { title, borderColorClass } = Astro.props;
+---
+
+<div class={`pl-4 border-l-4 ${borderColorClass} flex flex-col gap-1 font-mono text-dark-green mb-4`}>
+    <span class="font-bold uppercase tracking-wide text-sm">{title}:</span>
+    <span class="text-sm opacity-90 leading-relaxed">
+        <slot />
+    </span>
+</div>

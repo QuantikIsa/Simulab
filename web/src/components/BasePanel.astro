@@ -1,0 +1,35 @@
+---
+interface Props {
+    title: string;
+    badge?: string;
+    as?: 'article' | 'aside' | 'div';
+    uppercaseTitle?: boolean;
+}
+
+const {
+    title,
+    badge,
+    as: Tag = 'div',
+    uppercaseTitle = false,
+} = Astro.props;
+---
+
+<Tag class="bg-beige border-2 border-dark-green shadow-brutal p-6 flex flex-col h-full font-mono text-dark-green">
+    <div class="flex-grow">
+        <h3 class={`font-bold text-xl mb-2 text-midnight-green leading-snug ${uppercaseTitle ? 'uppercase' : ''}`}>
+            {title}
+        </h3>
+
+        {badge && (
+            <div class="mb-4">
+                <span class="inline-block bg-dark-green text-beige text-xs px-2 py-1 border border-dark-green">
+                    {badge}
+                </span>
+            </div>
+        )}
+
+        <div class="mt-4 text-sm leading-relaxed flex flex-col gap-4">
+            <slot />
+        </div>
+    </div>
+</Tag>

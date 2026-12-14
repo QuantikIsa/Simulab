@@ -1,16 +1,40 @@
 ---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SimulationCard from '../components/SimulationCard.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+
+const simulations = (await getCollection('simulations')).sort(
+    (a, b) => a.data.order - b.data.order
+);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+    <main class="max-w-6xl mx-auto w-full p-6 md:p-8 mt-10 md:mt-14 mb-20 flex flex-col gap-20">
+        <section id="intro" class="w-full flex flex-col items-start gap-10 scroll-mt-24">
+            <SectionTitle title="PHYSICS <IN THE BROWSER>" />
+
+            <div class="bg-beige border-2 border-dark-green p-6 shadow-brutal w-full lg:w-3/4">
+                <p class="font-bold text-base md:text-lg leading-relaxed">
+                    &gt; Welcome to SimuLab. A modular computational physics laboratory where numerical solvers written in C run directly in the browser via WebAssembly alongside reproducible stability analysis.
+                </p>
+            </div>
+        </section>
+
+        <section id="simulations" class="w-full flex flex-col items-start gap-10 scroll-mt-24">
+            <SectionTitle title="~/ ls -l /simulations" />
+
+            {simulations.length > 0 ? (
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
+                    {simulations.map((sim) => (
+                        <SimulationCard simulation={sim} />
+                    ))}
+                </div>
+            ) : (
+                <div class="bg-beige border-2 border-dark-green p-6 shadow-brutal-sm text-sm font-bold">
+                    &gt; No simulation modules indexed yet.
+                </div>
+            )}
+        </section>
+    </main>
+</BaseLayout>
