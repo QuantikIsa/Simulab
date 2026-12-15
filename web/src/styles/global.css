@@ -35,6 +35,9 @@
     .shadow-brutal-sm {
         box-shadow: 4px 4px 0px 0px var(--color-dark-green);
     }
+    .shadow-brutal-lg {
+        box-shadow: 8px 8px 0px 0px var(--color-dark-green);
+    }
     .shadow-brutal-moss {
         box-shadow: 4px 4px 0px 0px var(--color-moss-green);
     }

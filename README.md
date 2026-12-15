@@ -1,7 +1,8 @@
 # SimuLab — Modular Computational Physics Laboratory
 
-[![CI](https://github.com/QuantikIsa/simulab/actions/workflows/ci.yml/badge.svg)](https://github.com/QuantikIsa/simulab/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-0A3323.svg)](LICENSE)
+[![CI](https://github.com/QuantikIsa/Simulab/actions/workflows/ci.yml/badge.svg)](https://github.com/QuantikIsa/Simulab/actions/workflows/ci.yml)
+[![Live Showcase](https://img.shields.io/badge/Live-simulab--qisa.vercel.app-105666?style=flat&logo=vercel&logoColor=F7F4D5)](https://simulab-qisa.vercel.app/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-839958.svg)](LICENSE)
 
 **Language / Idioma:** [English](#english) · [Español](#español)
 
@@ -13,8 +14,8 @@
 
 **SimuLab** is a modular repository of numerical physics simulations written in **C**, validated with **MATLAB / GNU Octave / Python**, and presented through a lightweight **Astro + WebAssembly** web showcase.
 
+* **Live Showcase:** [simulab-qisa.vercel.app](https://simulab-qisa.vercel.app/)
 * **Portfolio:** [quantikisa.vercel.app](https://quantikisa.vercel.app)
-* **Live Showcase:** *(update with your Vercel deployment URL)*
 
 ### Repository Architecture
 
@@ -82,7 +83,7 @@ Requires **Node.js ≥ 22**.
 
 ```bash
 cd web
-npm install
+npm ci
 npm run dev           # Local preview at http://localhost:4321
 npm run build         # Static production build in web/dist/
 ```
@@ -95,8 +96,8 @@ npm run build         # Static production build in web/dist/
 
 **SimuLab** es un repositorio modular de simulaciones de física computacional implementadas en **C**, validadas con **MATLAB / GNU Octave / Python** y presentadas mediante una interfaz web ligera en **Astro + WebAssembly**.
 
+* **Demo en vivo:** [simulab-qisa.vercel.app](https://simulab-qisa.vercel.app/)
 * **Portfolio:** [quantikisa.vercel.app](https://quantikisa.vercel.app)
-* **Demo en vivo:** *(actualizar con la URL de despliegue en Vercel)*
 
 ### Arquitectura del repositorio
 
@@ -164,7 +165,7 @@ Requiere **Node.js ≥ 22**.
 
 ```bash
 cd web
-npm install
+npm ci
 npm run dev           # Vista previa local en http://localhost:4321
 npm run build         # Build estático de producción en web/dist/
 ```
@@ -174,3 +175,7 @@ npm run build         # Build estático de producción en web/dist/
 ## Author / Autoría
 
 **Isabel Villar García** — Physics & Computational Science Portfolio: [quantikisa.vercel.app](https://quantikisa.vercel.app)
+
+## License / Licencia
+
+MIT License — see [LICENSE](LICENSE).
