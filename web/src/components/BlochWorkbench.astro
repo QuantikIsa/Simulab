@@ -1,0 +1,543 @@
+---
+---
+
+<section data-bloch-workbench class="flex flex-col gap-6 font-mono text-dark-green">
+    <!-- TOP STAGE: SIDE-BY-SIDE HERO ROW (6 COLS LEFT + 6 COLS RIGHT) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- LEFT TOP PANEL: QUANTUM CIRCUIT COMPOSER -->
+        <div class="lg:col-span-6 bg-beige border-2 border-dark-green shadow-brutal flex flex-col justify-between">
+            <div class="px-4 py-2.5 bg-midnight-green text-beige border-b-2 border-dark-green flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs md:text-sm font-bold">
+                    <span class="text-moss-green">&gt;_</span>
+                    <span>QUANTUM CIRCUIT COMPOSER</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span data-gate-counter class="text-[11px] font-bold px-2 py-0.5 bg-dark-green text-beige border border-beige/40">
+                        0 / 12
+                    </span>
+                    <button
+                        data-clear-circuit
+                        type="button"
+                        class="px-2 py-0.5 text-[11px] font-bold bg-rosy-brown text-dark-green border border-dark-green hover:bg-white transition-colors cursor-pointer"
+                    >
+                        [CLEAR]
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-3.5 md:p-4 flex flex-col gap-3.5 flex-grow">
+                <!-- Row 1: Initial State & Presets -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b-2 border-dark-green/20">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-[10px] font-bold uppercase opacity-75 mr-0.5">|ψ₀⟩:</span>
+                        <button type="button" data-init="0" class="btn-brutal-xs px-2 py-0.5 text-[11px] font-bold bg-midnight-green text-beige">|0⟩</button>
+                        <button type="button" data-init="1" class="btn-brutal-xs px-2 py-0.5 text-[11px] font-bold bg-white text-dark-green">|1⟩</button>
+                        <button type="button" data-init="2" class="btn-brutal-xs px-2 py-0.5 text-[11px] font-bold bg-white text-dark-green">|+⟩</button>
+                        <button type="button" data-init="3" class="btn-brutal-xs px-2 py-0.5 text-[11px] font-bold bg-white text-dark-green">|-⟩</button>
+                        <button type="button" data-init="4" class="btn-brutal-xs px-2 py-0.5 text-[11px] font-bold bg-white text-dark-green">|+i⟩</button>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-[10px] font-bold uppercase opacity-75">PRESETS:</span>
+                        <button type="button" data-preset="hzh" class="btn-brutal-xs px-2 py-0.5 text-[10px] font-bold bg-beige text-dark-green">H·Z·H=X</button>
+                        <button type="button" data-preset="interference" class="btn-brutal-xs px-2 py-0.5 text-[10px] font-bold bg-beige text-dark-green">INTERFERENCE</button>
+                        <button type="button" data-preset="phasewalk" class="btn-brutal-xs px-2 py-0.5 text-[10px] font-bold bg-beige text-dark-green">PHASE WALK</button>
+                        <button type="button" data-preset="customrot" class="btn-brutal-xs px-2 py-0.5 text-[10px] font-bold bg-beige text-dark-green">CUSTOM ROT</button>
+                    </div>
+                </div>
+
+                <!-- Row 2: Interactive Quantum Wire -->
+                <div class="bg-[#FCFBF0] border-2 border-dark-green px-3 py-3 overflow-x-auto sim-scroll">
+                    <div class="relative flex items-center min-w-max py-2 px-1">
+                        <div class="absolute left-5 right-5 top-[42%] h-[3px] bg-dark-green z-0"></div>
+
+                        <div class="relative z-10 flex flex-col items-center mr-3.5">
+                            <button
+                                data-wire-step0
+                                type="button"
+                                title="Jump to Step 0 (Initial State)"
+                                class="wire-node w-11 h-11 flex items-center justify-center font-bold text-xs bg-dark-green text-beige"
+                            >
+                                |0⟩
+                            </button>
+                            <span class="text-[9px] font-bold mt-1 opacity-75">S0</span>
+                        </div>
+
+                        <div data-wire-gates class="relative z-10 flex items-center gap-3 min-h-[58px]"></div>
+
+                        <div
+                            data-wire-empty
+                            class="relative z-10 hidden px-3 py-1.5 bg-beige border-2 border-dashed border-dark-green text-[11px] font-semibold opacity-75 mx-1"
+                        >
+                            Click gates below to build circuit
+                        </div>
+
+                        <div class="relative z-10 flex flex-col items-center ml-3.5">
+                            <div
+                                class="w-11 h-11 bg-beige border-2 border-dark-green shadow-brutal-sm flex items-center justify-center font-bold text-lg text-dark-green select-none"
+                                title="Z-Basis Measurement (ψ)"
+                            >
+                                ψ
+                            </div>
+                            <span class="text-[9px] font-bold mt-1 opacity-75">M_z</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Standard Gates Palette -->
+                <div class="flex flex-col gap-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-midnight-green">
+                            # STANDARD GATES (APPEND)
+                        </span>
+                        <span data-palette-hint class="text-[10px] font-semibold opacity-80 truncate max-w-[60%]">
+                            Hover a gate for axis/angle
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-6 gap-2">
+                        <button type="button" data-gate="X" class="btn-brutal-xs py-1.5 px-1 bg-midnight-green text-beige flex flex-col items-center">
+                            <span class="text-xs font-bold">X</span>
+                            <span class="text-[9px] opacity-85">π · X</span>
+                        </button>
+                        <button type="button" data-gate="Y" class="btn-brutal-xs py-1.5 px-1 bg-midnight-green text-beige flex flex-col items-center">
+                            <span class="text-xs font-bold">Y</span>
+                            <span class="text-[9px] opacity-85">π · Y</span>
+                        </button>
+                        <button type="button" data-gate="Z" class="btn-brutal-xs py-1.5 px-1 bg-midnight-green text-beige flex flex-col items-center">
+                            <span class="text-xs font-bold">Z</span>
+                            <span class="text-[9px] opacity-85">π · Z</span>
+                        </button>
+                        <button type="button" data-gate="H" class="btn-brutal-xs py-1.5 px-1 bg-moss-green text-dark-green flex flex-col items-center">
+                            <span class="text-xs font-bold">H</span>
+                            <span class="text-[9px] opacity-85">π · XZ</span>
+                        </button>
+                        <button type="button" data-gate="S" class="btn-brutal-xs py-1.5 px-1 bg-rosy-brown text-dark-green flex flex-col items-center">
+                            <span class="text-xs font-bold">S</span>
+                            <span class="text-[9px] opacity-85">π/2 · Z</span>
+                        </button>
+                        <button type="button" data-gate="T" class="btn-brutal-xs py-1.5 px-1 bg-rosy-brown text-dark-green flex flex-col items-center">
+                            <span class="text-xs font-bold">T</span>
+                            <span class="text-[9px] opacity-85">π/4 · Z</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Row 4: Parameterized Rotation Gates -->
+                <div class="bg-[#EFECC8] border-2 border-dark-green p-2.5 flex flex-col gap-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase text-dark-green">
+                            ROTATION θ = <span data-rot-readout class="text-midnight-green">+90° (0.50π)</span>
+                        </span>
+                        <div class="flex items-center gap-1">
+                            <button type="button" data-deg="45" class="btn-brutal-xs px-1.5 py-0.5 text-[10px] font-bold bg-white text-dark-green">π/4</button>
+                            <button type="button" data-deg="90" class="btn-brutal-xs px-1.5 py-0.5 text-[10px] font-bold bg-midnight-green text-beige">π/2</button>
+                            <button type="button" data-deg="135" class="btn-brutal-xs px-1.5 py-0.5 text-[10px] font-bold bg-white text-dark-green">3π/4</button>
+                            <button type="button" data-deg="180" class="btn-brutal-xs px-1.5 py-0.5 text-[10px] font-bold bg-white text-dark-green">π</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-bold opacity-70">-180°</span>
+                        <input
+                            data-rot-slider
+                            type="range"
+                            min="-180"
+                            max="180"
+                            step="15"
+                            value="90"
+                            aria-label="Rotation angle in degrees"
+                            class="sim-slider flex-grow"
+                        />
+                        <span class="text-[10px] font-bold opacity-70">+180°</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 pt-0.5">
+                        <button type="button" data-rot="Rx" class="btn-brutal-xs py-1.5 text-xs font-bold bg-white text-dark-green">+ Rx(θ)</button>
+                        <button type="button" data-rot="Ry" class="btn-brutal-xs py-1.5 text-xs font-bold bg-white text-dark-green">+ Ry(θ)</button>
+                        <button type="button" data-rot="Rz" class="btn-brutal-xs py-1.5 text-xs font-bold bg-white text-dark-green">+ Rz(θ)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Playback / Transport Bar -->
+            <div class="px-3.5 py-2.5 bg-[#EFECC8] border-t-2 border-dark-green flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <button data-btn-jump-start type="button" title="Jump to Step 0" class="btn-brutal-xs px-2.5 py-1.5 text-xs font-bold bg-white text-dark-green">⏮</button>
+                    <button data-btn-prev type="button" class="btn-brutal-xs px-2.5 py-1.5 text-xs font-bold bg-beige text-dark-green">◀ PREV</button>
+                    <button data-btn-run type="button" class="btn-brutal-xs px-3 py-1.5 text-xs font-bold bg-midnight-green text-beige min-w-[82px]">▶ RUN</button>
+                    <button data-btn-next type="button" class="btn-brutal-xs px-2.5 py-1.5 text-xs font-bold bg-moss-green text-dark-green">NEXT ▶</button>
+                    <button data-btn-jump-end type="button" title="Jump to Final Step" class="btn-brutal-xs px-2.5 py-1.5 text-xs font-bold bg-white text-dark-green">⏭</button>
+                </div>
+
+                <button
+                    data-btn-speed
+                    type="button"
+                    title="Toggle animation speed (0.5x / 1x / 2x)"
+                    class="btn-brutal-xs px-2.5 py-1.5 text-xs font-bold bg-white text-dark-green"
+                >
+                    SPD: 1×
+                </button>
+            </div>
+        </div>
+
+        <!-- RIGHT TOP PANEL: 3D BLOCH SPHERE VIEWPORT -->
+        <div class="lg:col-span-6 bg-beige border-2 border-dark-green shadow-brutal flex flex-col justify-between">
+            <div class="px-4 py-2.5 bg-midnight-green text-beige border-b-2 border-dark-green flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs md:text-sm font-bold">
+                    <span class="text-moss-green">&gt;_</span>
+                    <span>BLOCH SPHERE (3D)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span data-bloch-step-badge class="text-[11px] font-bold px-2 py-0.5 bg-dark-green text-moss-green border border-beige/40">
+                        STEP 0 / 0
+                    </span>
+                    <button
+                        data-reset-view
+                        type="button"
+                        class="px-2 py-0.5 text-[11px] font-bold bg-beige text-dark-green border border-dark-green hover:bg-white transition-colors cursor-pointer"
+                    >
+                        [RESET VIEW]
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-3 bg-[#FCFBF0] flex-grow flex flex-col">
+                <div class="relative w-full flex-grow min-h-[340px] sm:min-h-[390px] lg:min-h-[410px] border-2 border-dark-green bg-white">
+                    <canvas data-bloch-canvas class="bloch-canvas block w-full h-full"></canvas>
+
+                    <div
+                        data-bloch-loading
+                        class="absolute inset-0 flex items-center justify-center bg-midnight-green/90 text-moss-green font-bold text-xs sm:text-sm animate-pulse z-20"
+                    >
+                        &gt; LOADING BLOCH.WASM...
+                    </div>
+
+                    <div
+                        data-collapse-badge
+                        class="hidden absolute top-2.5 right-2.5 px-2.5 py-1 text-xs font-bold bg-rosy-brown text-dark-green border-2 border-dark-green shadow-brutal-sm z-10"
+                    >
+                        MEASURED → |0⟩
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-3.5 py-2.5 bg-dark-green text-beige border-t-2 border-dark-green flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span data-bloch-caption class="font-bold text-beige truncate">
+                    STEP 0: Initial state |0⟩
+                </span>
+                <span class="text-[11px] text-rosy-brown font-semibold shrink-0">
+                    Drag sphere to orbit
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOWER STAGE: 3-COLUMN SUPPORTING TELEMETRY & TOOLS -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+        <!-- CARD 1: QUANTUM STATE READOUT -->
+        <article class="bg-beige border-2 border-dark-green shadow-brutal flex flex-col">
+            <div class="px-4 py-2.5 bg-[#EFECC8] border-b-2 border-dark-green flex items-center justify-between">
+                <h2 class="text-xs md:text-sm font-bold uppercase tracking-wide text-midnight-green">
+                    # QUANTUM STATE READOUT
+                </h2>
+                <span data-norm-badge class="text-[10px] font-bold px-1.5 py-0.5 bg-moss-green text-dark-green border border-dark-green">
+                    ‖ψ‖² = 1.0000
+                </span>
+            </div>
+
+            <div class="p-4 flex flex-col gap-3 flex-grow">
+                <div class="bg-midnight-green text-beige border-2 border-dark-green p-2.5 flex flex-col gap-1">
+                    <span class="text-[10px] uppercase tracking-wider text-rosy-brown font-bold">
+                        STATE |ψ⟩ = α|0⟩ + β|1⟩
+                    </span>
+                    <div data-readout-ket class="text-xs md:text-sm font-bold break-words">
+                        |ψ⟩ = 1.00|0⟩ + 0.00|1⟩
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-white border-2 border-dark-green px-2.5 py-1.5">
+                        <div class="text-[10px] font-bold opacity-70">POLAR ANGLE θ</div>
+                        <div data-readout-theta class="font-bold text-midnight-green">0.0° (0.00π)</div>
+                    </div>
+                    <div class="bg-white border-2 border-dark-green px-2.5 py-1.5">
+                        <div class="text-[10px] font-bold opacity-70">AZIMUTH φ</div>
+                        <div data-readout-phi class="font-bold text-midnight-green">0.0° (0.00π)</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2 text-xs pt-1">
+                    <div>
+                        <div class="flex justify-between font-bold mb-0.5">
+                            <span>x = ⟨σ_x⟩</span>
+                            <span data-val-x>0.000</span>
+                        </div>
+                        <div class="relative w-full h-3 bg-white border border-dark-green">
+                            <div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-dark-green/40"></div>
+                            <div data-bar-x class="absolute top-0 bottom-0 bg-midnight-green transition-all duration-100" style="left: 50%; width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between font-bold mb-0.5">
+                            <span>y = ⟨σ_y⟩</span>
+                            <span data-val-y>0.000</span>
+                        </div>
+                        <div class="relative w-full h-3 bg-white border border-dark-green">
+                            <div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-dark-green/40"></div>
+                            <div data-bar-y class="absolute top-0 bottom-0 bg-moss-green transition-all duration-100" style="left: 50%; width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between font-bold mb-0.5">
+                            <span>z = ⟨σ_z⟩</span>
+                            <span data-val-z>1.000</span>
+                        </div>
+                        <div class="relative w-full h-3 bg-white border border-dark-green">
+                            <div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-dark-green/40"></div>
+                            <div data-bar-z class="absolute top-0 bottom-0 bg-rosy-brown transition-all duration-100" style="left: 50%; width: 50%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- CARD 2: MEASUREMENT LAB (BORN RULE) -->
+        <article class="bg-beige border-2 border-dark-green shadow-brutal flex flex-col">
+            <div class="px-4 py-2.5 bg-[#EFECC8] border-b-2 border-dark-green flex items-center justify-between">
+                <h2 class="text-xs md:text-sm font-bold uppercase tracking-wide text-midnight-green">
+                    # MEASUREMENT LAB (BORN RULE)
+                </h2>
+                <button
+                    data-clear-shots
+                    type="button"
+                    class="text-[11px] font-bold underline hover:text-midnight-green cursor-pointer"
+                >
+                    CLEAR SHOTS
+                </button>
+            </div>
+
+            <div class="p-4 flex flex-col gap-3 flex-grow justify-between">
+                <div class="flex flex-col gap-2 text-xs">
+                    <div>
+                        <div class="flex justify-between font-bold mb-0.5">
+                            <span>P(|0⟩) = |α|²</span>
+                            <span data-prob-0-txt>100.0%</span>
+                        </div>
+                        <div class="w-full h-3.5 bg-white border-2 border-dark-green">
+                            <div data-prob-0-bar class="h-full bg-moss-green transition-all duration-150" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between font-bold mb-0.5">
+                            <span>P(|1⟩) = |β|²</span>
+                            <span data-prob-1-txt>0.0%</span>
+                        </div>
+                        <div class="w-full h-3.5 bg-white border-2 border-dark-green">
+                            <div data-prob-1-bar class="h-full bg-rosy-brown transition-all duration-150" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button data-measure-1 type="button" class="btn-brutal-xs py-2 text-xs font-bold bg-midnight-green text-beige">
+                        MEASURE 1×
+                    </button>
+                    <button data-measure-100 type="button" class="btn-brutal-xs py-2 text-xs font-bold bg-moss-green text-dark-green">
+                        RUN 100× SHOTS
+                    </button>
+                </div>
+
+                <div class="bg-white border-2 border-dark-green p-2.5 text-xs flex flex-col gap-2">
+                    <div class="flex items-center justify-between border-b border-dark-green/20 pb-1">
+                        <span class="font-bold">SHOTS: <span data-shots-total>0</span></span>
+                        <span data-last-outcome class="px-1.5 py-0.5 text-[10px] font-bold bg-beige border border-dark-green">
+                            LAST: —
+                        </span>
+                    </div>
+
+                    <div class="flex flex-col gap-1.5 text-[11px]">
+                        <div>
+                            <div class="flex justify-between font-semibold mb-0.5">
+                                <span>|0⟩: <span data-shots-0-cnt>0</span> (<span data-shots-0-emp>0.0%</span>)</span>
+                                <span class="opacity-70">Th: <span data-shots-0-th>100.0%</span></span>
+                            </div>
+                            <div class="w-full h-2.5 bg-beige border border-dark-green">
+                                <div data-hist-0-bar class="h-full bg-midnight-green transition-all duration-150" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-semibold mb-0.5">
+                                <span>|1⟩: <span data-shots-1-cnt>0</span> (<span data-shots-1-emp>0.0%</span>)</span>
+                                <span class="opacity-70">Th: <span data-shots-1-th>0.0%</span></span>
+                            </div>
+                            <div class="w-full h-2.5 bg-beige border border-dark-green">
+                                <div data-hist-1-bar class="h-full bg-dark-rosy transition-all duration-150" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- CARD 3: STEP-BY-STEP EXECUTION LOG -->
+        <article class="bg-beige border-2 border-dark-green shadow-brutal flex flex-col">
+            <div class="px-4 py-2.5 bg-[#EFECC8] border-b-2 border-dark-green flex items-center justify-between">
+                <h2 class="text-xs md:text-sm font-bold uppercase tracking-wide text-midnight-green">
+                    # STEP-BY-STEP EXECUTION LOG
+                </h2>
+                <span class="text-[10px] font-bold opacity-75">CLICK ROW TO JUMP</span>
+            </div>
+
+            <div class="flex-grow overflow-y-auto max-h-[260px] sim-scroll bg-white">
+                <table class="w-full border-collapse text-[11px]">
+                    <thead class="sticky top-0 bg-dark-green text-beige text-left">
+                        <tr>
+                            <th class="py-1.5 px-2 font-bold">#</th>
+                            <th class="py-1.5 px-2 font-bold">GATE</th>
+                            <th class="py-1.5 px-2 font-bold">(x, y, z)</th>
+                            <th class="py-1.5 px-2 font-bold text-right">P(|1⟩)</th>
+                        </tr>
+                    </thead>
+                    <tbody data-exec-log-body class="divide-y divide-dark-green/20"></tbody>
+                </table>
+            </div>
+        </article>
+    </div>
+</section>
+
+<style is:global>
+    [data-bloch-workbench] .btn-brutal-xs {
+        border: 2px solid var(--color-dark-green);
+        box-shadow: 2px 2px 0px 0px var(--color-dark-green);
+        transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    [data-bloch-workbench] .btn-brutal-xs:hover:not(:disabled) {
+        transform: translate(-1px, -1px);
+        box-shadow: 3px 3px 0px 0px var(--color-dark-green);
+    }
+
+    [data-bloch-workbench] .btn-brutal-xs:active:not(:disabled) {
+        transform: translate(1px, 1px);
+        box-shadow: 0px 0px 0px 0px var(--color-dark-green);
+    }
+
+    [data-bloch-workbench] .btn-brutal-xs:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    [data-bloch-workbench] input[type="range"].sim-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 8px;
+        background: #ffffff;
+        border: 2px solid var(--color-dark-green);
+        outline: none;
+        cursor: pointer;
+    }
+
+    [data-bloch-workbench] input[type="range"].sim-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 14px;
+        height: 18px;
+        background: var(--color-midnight-green);
+        border: 2px solid var(--color-dark-green);
+        cursor: pointer;
+    }
+
+    [data-bloch-workbench] input[type="range"].sim-slider::-moz-range-thumb {
+        width: 14px;
+        height: 18px;
+        background: var(--color-midnight-green);
+        border: 2px solid var(--color-dark-green);
+        border-radius: 0;
+        cursor: pointer;
+    }
+
+    [data-bloch-workbench] .wire-node {
+        position: relative;
+        border: 2px solid var(--color-dark-green);
+        box-shadow: 3px 3px 0px 0px var(--color-dark-green);
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.1s ease, background-color 0.12s ease;
+    }
+
+    [data-bloch-workbench] .wire-node:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 4px 4px 0px 0px var(--color-dark-green);
+    }
+
+    [data-bloch-workbench] .wire-node .rm-btn {
+        opacity: 0;
+        transition: opacity 0.12s ease;
+    }
+
+    [data-bloch-workbench] .wire-node:hover .rm-btn,
+    [data-bloch-workbench] .wire-node:focus-within .rm-btn {
+        opacity: 1;
+    }
+
+    @keyframes bloch-pulse-active {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(211, 150, 140, 0.85), 3px 3px 0px 0px #0A3323; }
+        50% { box-shadow: 0 0 0 4px rgba(211, 150, 140, 0.35), 3px 3px 0px 0px #0A3323; }
+    }
+
+    [data-bloch-workbench] .gate-active {
+        background-color: var(--color-midnight-green) !important;
+        color: var(--color-beige) !important;
+    }
+
+    [data-bloch-workbench] .gate-animating {
+        background-color: var(--color-rosy-brown) !important;
+        color: var(--color-dark-green) !important;
+        animation: bloch-pulse-active 0.75s infinite;
+    }
+
+    [data-bloch-workbench] .gate-done {
+        background-color: var(--color-moss-green) !important;
+        color: var(--color-dark-green) !important;
+    }
+
+    [data-bloch-workbench] .gate-pending {
+        background-color: #ffffff !important;
+        color: var(--color-dark-green) !important;
+    }
+
+    [data-bloch-workbench] .bloch-canvas {
+        cursor: grab;
+        touch-action: none;
+    }
+
+    [data-bloch-workbench] .bloch-canvas:active {
+        cursor: grabbing;
+    }
+
+    [data-bloch-workbench] .sim-scroll::-webkit-scrollbar {
+        height: 7px;
+        width: 7px;
+    }
+
+    [data-bloch-workbench] .sim-scroll::-webkit-scrollbar-track {
+        background: #EAE6C5;
+        border-top: 1px solid var(--color-dark-green);
+    }
+
+    [data-bloch-workbench] .sim-scroll::-webkit-scrollbar-thumb {
+        background: var(--color-midnight-green);
+        border: 1px solid var(--color-dark-green);
+    }
+</style>
+
+<script>
+    import { mountBlochWorkbench } from '../scripts/bloch-engine';
+
+    document.querySelectorAll<HTMLElement>('[data-bloch-workbench]').forEach((el) => {
+        mountBlochWorkbench(el);
+    });
+</script>

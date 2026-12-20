@@ -1,0 +1,18 @@
+---
+title: "Single-Qubit Bloch Sphere"
+fileName: "bloch.c"
+processName: "bloch.wasm"
+description: "Interactive single-qubit quantum circuit composer and 3D Bloch sphere visualizer, solving exact SU(2) unitary evolution and Born-rule sampling in C11/WebAssembly."
+techStack: ["C11", "WebAssembly", "Python"]
+status: "IN PROGRESS"
+accentClass: "bg-moss-green"
+repoPath: "simulations/bloch-sphere"
+order: 2
+---
+
+import BlochWorkbench from '../../components/BlochWorkbench.astro';
+import BasePanel from '../../components/BasePanel.astro';
+
+<BlochWorkbench />
+
+<BasePanel title="Physical Model & Validation Report" badge="COMING SOON" as="article" />
